@@ -70,7 +70,7 @@ public class Aplicacao {
     }
     public static void main (String[] args){
         Scanner scanner = new Scanner(System.in);
-        scanner.useLocale(Locale.US); //scanner vao usar ingles.
+        scanner.useLocale(Locale.US); //scanner vai usar ingles
         System.out.print("digite o nome do produto: ");
         String nomeDigitado = scanner.nextLine();
         double precoDigitado = doublePositivo(scanner, "digite o preço do produto: ex: 12.90 ");
