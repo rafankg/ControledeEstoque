@@ -1,6 +1,7 @@
 package ControledeEstoque;
 
 import java.util.InputMismatchException;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Aplicacao {
@@ -33,7 +34,7 @@ public class Aplicacao {
                 scanner.nextLine();
                 return n2;
             } catch (InputMismatchException e) {
-                System.out.print("entrada inválida, digite um número. ");
+                System.out.println("entrada inválida, digite um número. ");
                 scanner.nextLine();
             }
         }
@@ -54,7 +55,7 @@ public class Aplicacao {
                 scanner.nextLine();
                 return n1;
             } catch (InputMismatchException e){
-                System.out.println("entrada iválida, digite um número. ");
+                System.out.println("entrada inválida, digite um número. ");
                 scanner.nextLine();
             }
         }
@@ -69,9 +70,10 @@ public class Aplicacao {
     }
     public static void main (String[] args){
         Scanner scanner = new Scanner(System.in);
+        scanner.useLocale(Locale.US); //scanner vao usar ingles.
         System.out.print("digite o nome do produto: ");
         String nomeDigitado = scanner.nextLine();
-        double precoDigitado = doublePositivo(scanner, "digite o preço do produto: ");
+        double precoDigitado = doublePositivo(scanner, "digite o preço do produto: ex: 12.90 ");
         long quantidadeDigitada = longpositivo(scanner, "digite a quantidade do produto:");
 
 
