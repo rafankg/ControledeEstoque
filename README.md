@@ -13,13 +13,6 @@ Aplicação de console em Java para controlar o estoque de um produto: cadastro,
 
 Abra o projeto no IntelliJ e execute a classe `Aplicacao`.
 
-Ou, pelo terminal, na pasta que contém `ControledeEstoque`:
-
-```bash
-javac ControledeEstoque/*.java
-java ControledeEstoque.Aplicacao
-```
-
 ## Conceitos aplicados
 
 - Orientação a objetos e encapsulamento
