@@ -1,7 +1,11 @@
 package ControledeEstoque;
 
 
+
+
 import java.util.Scanner;
+
+
 
 
 public class Produto {
@@ -12,10 +16,16 @@ public class Produto {
 
 
 
+
+
+
+
     public Produto(String nome, double preco, long qtdEstoque){
         if (preco < 0) {
             throw new IllegalArgumentException("Preço inválido!");
         }
+
+
 
 
         if (qtdEstoque < 0) {
@@ -25,6 +35,10 @@ public class Produto {
         this.preco = preco;
         this.qtdEstoque = qtdEstoque;
     }
+
+
+
+
 
 
 
@@ -44,6 +58,10 @@ public class Produto {
 
 
 
+
+
+
+
     public void retirarEstoque(long qtdRetirada){
         if (qtdRetirada > 0 &&  qtdRetirada <= qtdEstoque){
             qtdEstoque = qtdEstoque - qtdRetirada;
@@ -54,8 +72,10 @@ public class Produto {
     }
     public void calcularEstoque(){
         double valorEstoque = qtdEstoque*preco;
-        System.out.println(qtdEstoque + " * "+ preco + ": " + valorEstoque);
+        System.out.println("O valor montante no estoque é de R$ " + valorEstoque);
     }
+
+
 
 
     public long getQtdEstoque(){
@@ -67,6 +87,10 @@ public class Produto {
     public double getPreco(){
         return this.preco;
     }
+
+
+
+
 
 
 

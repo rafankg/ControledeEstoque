@@ -1,6 +1,4 @@
 package ControledeEstoque;
-
-
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Locale;
@@ -26,6 +24,8 @@ public class Aplicacao {
         while (entrada <= 0){
             System.out.println("o valor digitado precisa ser positivo. Tente novamente. ");
             entrada = lerDouble(scanner,mensagem); // repete o ciclo de pedir outro numero para o usuário.
+
+
 
 
         } return entrada;
@@ -71,6 +71,8 @@ public class Aplicacao {
             entrada = lerInt(scanner,mensagem);
 
 
+
+
         } return entrada;
     }
     public static void cadastrarProduto(Scanner scanner, ArrayList <Produto> produtos){
@@ -87,8 +89,51 @@ public class Aplicacao {
 
         produtos.add(produto);
     }
+    public static boolean consultaLista(ArrayList<Produto> produtos) {
+        if (produtos.isEmpty()) {
+            System.out.println("Nenhum produto cadastrado.");
+            return false;
+        } else {
+            for (int i = 0; i < produtos.size(); i++) {
+                System.out.println(i + " - " + produtos.get(i).getNome());
+            }
+        }
+        return true;
+    }
+    public static Produto constIndice(ArrayList<Produto>produtos, Scanner scanner, String... mensagem){
+        if (consultaLista(produtos) == false){
+            return null;
+        }
+        String texto = "digite o indice do produto que deseja alterar:";
 
 
+        if (mensagem.length > 0){
+            texto = mensagem[0];
+        }
+        int indice = lerInt(scanner, texto);
+        while (indice < 0 || indice >= produtos.size()) {
+            System.out.println("Produto inválido. Digite um índice válido");
+            indice = lerInt(scanner, texto);
+        } // adicionar aqui se o usuario digitar
+        Produto produtoSelecionado = produtos.get(indice);
+        return produtoSelecionado;
+
+
+    }
+    public static long longMaiorQueZero(Scanner scanner, String mensagem) {
+
+
+        long valor = lerLong(scanner, mensagem);
+
+
+        while (valor <= 0) {
+            System.out.println("A quantidade precisa ser maior que zero. Tente novamente.");
+            valor = lerLong(scanner, mensagem);
+        }
+
+
+        return valor;
+    }
     public static void main (String[] args){
         ArrayList <Produto> produtos = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
@@ -97,7 +142,13 @@ public class Aplicacao {
 
 
 
+
+
+
+
         int opcao = 0;
+
+
 
 
         while (opcao != 7) {
@@ -110,7 +161,11 @@ public class Aplicacao {
             System.out.println("7 - Sair");
 
 
+
+
             opcao = intPositivo(scanner, "digite a opção desejada: ");
+
+
 
 
             if (opcao <= 0 || opcao > 7) {
@@ -118,114 +173,80 @@ public class Aplicacao {
             } else {
 
 
+
+
                 // a variável precisa existir antes do loop
                 switch (opcao) {
                     case 1:
                         cadastrarProduto(scanner, produtos);
                         break;
-                    case 2:
-                        if (produtos.isEmpty()) {
-                            System.out.println("Nenhum produto cadastrado.");
-                            break;
-                        } else {
-                            for (int i = 0; i < produtos.size(); i++) {
-                                System.out.println(i + " - " + produtos.get(i).getNome());
-                            }
-                            int indice = 0;
-                            indice = lerInt(scanner, "digite o indice do produto que deseja alterar:");
-                            if (indice < 0 || indice >= produtos.size()) {
-                                System.out.println("Produto inválido.");
-                                break;
-                            }
-                            Produto produtoSelecionado = produtos.get(indice);
-
-
-                            long quantidadeAdicionar = longpositivo(scanner, "quantos itens voce quer adicionar? ");
-
-
-                            produtoSelecionado.adicionarEstoque(quantidadeAdicionar);
-
+                    case 2: {
+                        Produto produtoSelecionado  = constIndice(produtos, scanner);
+                        if (produtoSelecionado == null){
                             break;
                         }
-                    case 3:
-                        if (produtos.isEmpty()) {
-                            System.out.println("Nenhum produto cadastrado.");
-                            break;
-                        } else {
-                            for (int i = 0; i < produtos.size(); i++) {
-                                System.out.println(i + " - " + produtos.get(i).getNome());
-                            }
-                            int indice = 0;
-                            indice = lerInt(scanner, "digite o indice do produto que deseja alterar:");
-                            if (indice < 0 || indice >= produtos.size()) {
-                                System.out.println("Produto inválido.");
-                                break;
-                            }
-                            Produto produtoSelecionado = produtos.get(indice);
-                            System.out.println("Estoque atual do produto: "+ produtoSelecionado.getQtdEstoque());
-                            long quantidadeRetirar = longpositivo(scanner, "quantos itens voce quer retirar? ");
-                            produtoSelecionado.retirarEstoque(quantidadeRetirar);
-                            break;
-                        }
-                    case 4:
-                        if (produtos.isEmpty()) {
-                            System.out.println("Nenhum produto cadastrado.");
-                            break;
-                        } else {
-                            for (int i = 0; i < produtos.size(); i++) {
-                                System.out.println(i + " - " + produtos.get(i).getNome());
-                            }
-                            int indice = 0;
-                            indice = lerInt(scanner, "digite o indice do produto que deseja alterar:");
-                            if (indice < 0 || indice >= produtos.size()) {
-                                System.out.println("Produto inválido.");
-                                break;
-                            }
-                            Produto produtoSelecionado = produtos.get(indice);
-                            produtoSelecionado.calcularEstoque();
-                            break;
-                        }
+                        long quantidadeAdicionar = longMaiorQueZero(scanner, "quantos itens voce quer adicionar? ");
+                        produtoSelecionado.adicionarEstoque(quantidadeAdicionar);
+                        break;
+                    }
 
-                    case 5:
-                        if (produtos.isEmpty()) {
-                            System.out.println("Nenhum produto cadastrado.");
-                            break;
-                        } else {
-                            for (int i = 0; i < produtos.size(); i++) {
-                                System.out.println(i + " - " + produtos.get(i).getNome());
-                            }
 
-                            int indice = 0;
-                            indice = lerInt(scanner, "digite o indice do produto que deseja alterar:");
-                            if (indice < 0 || indice >= produtos.size()) {
-                                System.out.println("Produto inválido.");
-                                break;
-                            }
-                            Produto produtoSelecionado = produtos.get(indice);
-                            System.out.println("Quantidade disponível em estoque: " + produtoSelecionado.getQtdEstoque());
+                    case 3: {
+                        Produto produtoSelecionado  = constIndice(produtos, scanner);
+                        if (produtoSelecionado == null){
                             break;
                         }
-                    case 6:
+                        System.out.println("Estoque atual do produto: " + produtoSelecionado.getQtdEstoque());
+                        long quantidadeRetirar = longMaiorQueZero(scanner, "quantos itens voce quer retirar? ");
+                        produtoSelecionado.retirarEstoque(quantidadeRetirar);
+                        break;
+                    }
+
+
+                    case 4: {
+                        Produto produtoSelecionado  = constIndice(produtos, scanner,"Digite o indice que voce quer consultar o valor em estoque: ");
+                        if (produtoSelecionado == null){
+                            break;
+                        }
+                        produtoSelecionado.calcularEstoque();
+                        break;
+                    }
+
+
+                    case 5: {
+                        Produto produtoSelecionado  = constIndice(produtos, scanner,"Digite o indice que voce quer consultar a quantidade em estoque: ");
+                        if (produtoSelecionado == null){
+                            break;
+                        }
+                        System.out.println("Quantidade disponível em estoque: " + produtoSelecionado.getQtdEstoque());
+                        break;
+                    }
+                    case 6: {
                         if (produtos.isEmpty()) {
                             System.out.println("Não há produtos cadastrados. ");
-                            continue;
-                        }else {
+                            break;
+                        } else {
                             for (Produto produto : produtos) {
                                 produto.exibirDados();
                             }
                             break;
                         }
+                    }
                     case 7:
                         System.out.println("programa encerrado");
                         break;
                     default:
-                            System.out.println("opção invalida. ");
-                                        }
-
-
-                                }
-                        }
-
-
+                        System.out.println("opção invalida. ");
                 }
+
+
+
+
             }
+        }
+
+
+
+
+    }
+}
