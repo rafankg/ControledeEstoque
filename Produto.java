@@ -1,8 +1,5 @@
 package ControledeEstoque;
-
-
-
-
+import java.util.Locale;
 import java.util.Scanner;
 
 
@@ -12,6 +9,10 @@ public class Produto {
     private String nome;
     private  double preco;
     private long qtdEstoque;
+    private final int id;
+    private static int proximoId = 1;
+
+
 
 
 
@@ -21,16 +22,23 @@ public class Produto {
 
 
     public Produto(String nome, double preco, long qtdEstoque){
+        if (nome == null || nome.isBlank()){
+            throw new IllegalArgumentException("O nome do produto não pode ser vazio. ");
+        }
+
+
         if (preco < 0) {
-            throw new IllegalArgumentException("Preço inválido!");
+            throw new IllegalArgumentException("O preço precisa ser maior que zero. ");
         }
 
 
 
 
         if (qtdEstoque < 0) {
-            throw new IllegalArgumentException("Quantidade inválida!");
+            throw new IllegalArgumentException("A quantidade precisa ser maior ou igual a zero.");
         }
+        this.id = proximoId;
+        proximoId++;
         this.nome = nome;
         this.preco = preco;
         this.qtdEstoque = qtdEstoque;
@@ -44,38 +52,32 @@ public class Produto {
 
 
     public void exibirDados(){
-        System.out.println("Nome do produto: "+ nome + " | "+ "valor do produto: R$ " + preco + " | "+ "Quantidade em estoque: "+ qtdEstoque);
+        System.out.printf(
+                Locale.forLanguageTag("pt-BR"),
+                "ID: %d| Produto: %s | Preço: R$ %.2f | Quantidade: %d unidades.%n", id,
+                nome, preco, qtdEstoque
+        );
     }
     public void adicionarEstoque(long qtdAdicionada){
         if (qtdAdicionada > 0) {
             qtdEstoque = qtdAdicionada + qtdEstoque;
             System.out.println("quantidade do estoque atualizada: " + qtdEstoque);
         } else {
-            System.out.println("a quantidade precisa ser maior que zero.");
+            System.out.println("A quantidade precisa ser maior que zero.");
         }
     }
-
-
-
-
-
-
 
 
     public void retirarEstoque(long qtdRetirada){
-        if (qtdRetirada > 0 &&  qtdRetirada <= qtdEstoque){
+        if (qtdRetirada <= 0){
+            System.out.println("A retirada precisa ser maior que zero. ");
+        } else if (qtdRetirada > qtdEstoque) {
+            System.out.println("Estoque insuficiente. Disponível: " + qtdEstoque + "unidades.");
+        } else {
             qtdEstoque = qtdEstoque - qtdRetirada;
             System.out.println("valor atualizado: " + qtdEstoque);
-        }else {
-            System.out.println("a retirada nao pode ser realizada.");
         }
     }
-    public void calcularEstoque(){
-        double valorEstoque = qtdEstoque*preco;
-        System.out.println("O valor montante no estoque é de R$ " + valorEstoque);
-    }
-
-
 
 
     public long getQtdEstoque(){
@@ -86,6 +88,9 @@ public class Produto {
     }
     public double getPreco(){
         return this.preco;
+    }
+    public int getId(){
+        return  this.id;
     }
 
 

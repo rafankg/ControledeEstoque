@@ -1,8 +1,11 @@
 package ControledeEstoque;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
-import java.util.Locale;
 import java.util.Scanner;
+import java.util.Locale;
+import java.util.List;
+
+
 
 
 public class Aplicacao {
@@ -14,7 +17,7 @@ public class Aplicacao {
                 scanner.nextLine();
                 return n1;
             } catch (InputMismatchException e){
-                System.out.println("entrada inválida, digite um número. ");
+                System.out.println("Letras não são aceitas, digite um número. ");
                 scanner.nextLine();
             }
         }
@@ -22,7 +25,7 @@ public class Aplicacao {
     public static double doublePositivo (Scanner scanner, String mensagem){
         double entrada = lerDouble(scanner, mensagem); // valida se é numero, se for letra pede novamente.
         while (entrada <= 0){
-            System.out.println("o valor digitado precisa ser positivo. Tente novamente. ");
+            System.out.println("o valor digitado precisa ser positivo e maior que zero. Tente novamente. ");
             entrada = lerDouble(scanner,mensagem); // repete o ciclo de pedir outro numero para o usuário.
 
 
@@ -38,7 +41,7 @@ public class Aplicacao {
                 scanner.nextLine();
                 return n2;
             } catch (InputMismatchException e) {
-                System.out.println("entrada inválida, digite um número. ");
+                System.out.println("Letras não são aceitas, digite um número. ");
                 scanner.nextLine();
             }
         }
@@ -46,7 +49,7 @@ public class Aplicacao {
     public static long longpositivo(Scanner scanner, String mensagem) {
         long valor = lerLong(scanner, mensagem);
         while (valor < 0) {
-            System.out.println("o valor nao é valido, precisa ser positivo.");
+            System.out.println("o valor não é valido, precisa ser positivo.");
             valor = lerLong(scanner, mensagem);
         }
         return valor;
@@ -59,7 +62,7 @@ public class Aplicacao {
                 scanner.nextLine();
                 return n1;
             } catch (InputMismatchException e){
-                System.out.println("entrada inválida, digite um número. ");
+                System.out.println("Letras não são aceitas, digite um número. ");
                 scanner.nextLine();
             }
         }
@@ -67,7 +70,7 @@ public class Aplicacao {
     public static int intPositivo (Scanner scanner, String mensagem){
         int entrada = lerInt(scanner, mensagem);
         while (entrada <= 0){
-            System.out.println("o valor digitado precisa ser maior que zero. Tente novamente. ");
+            System.out.println("O valor digitado precisa ser maior que zero. Tente novamente. ");
             entrada = lerInt(scanner,mensagem);
 
 
@@ -75,51 +78,24 @@ public class Aplicacao {
 
         } return entrada;
     }
-    public static void cadastrarProduto(Scanner scanner, ArrayList <Produto> produtos){
-        scanner.useLocale(Locale.US); //scanner vai usar ingles
-        System.out.print("digite o nome do produto: ");
-        String nomeDigitado = scanner.nextLine();
-        double precoDigitado = doublePositivo(scanner, "digite o preço do produto: ex: 12.90 ");
-        long quantidadeDigitada = longpositivo(scanner, "digite a quantidade do produto:");
-        Produto produto = new Produto(
-                nomeDigitado,
-                precoDigitado,
-                quantidadeDigitada);
 
 
-        produtos.add(produto);
-    }
-    public static boolean consultaLista(ArrayList<Produto> produtos) {
+    public static boolean consultaLista(Estoque estoque) {
+        List<Produto> produtos = estoque.listarProdutos();
+
+
         if (produtos.isEmpty()) {
-            System.out.println("Nenhum produto cadastrado.");
+            System.out.println("Não há produtos cadastrados.");
             return false;
         } else {
-            for (int i = 0; i < produtos.size(); i++) {
-                System.out.println(i + " - " + produtos.get(i).getNome());
+            for (Produto produto : produtos) {
+                produto.exibirDados();
             }
         }
         return true;
     }
-    public static Produto constIndice(ArrayList<Produto>produtos, Scanner scanner, String... mensagem){
-        if (consultaLista(produtos) == false){
-            return null;
-        }
-        String texto = "digite o indice do produto que deseja alterar:";
 
 
-        if (mensagem.length > 0){
-            texto = mensagem[0];
-        }
-        int indice = lerInt(scanner, texto);
-        while (indice < 0 || indice >= produtos.size()) {
-            System.out.println("Produto inválido. Digite um índice válido");
-            indice = lerInt(scanner, texto);
-        } // adicionar aqui se o usuario digitar
-        Produto produtoSelecionado = produtos.get(indice);
-        return produtoSelecionado;
-
-
-    }
     public static long longMaiorQueZero(Scanner scanner, String mensagem) {
 
 
@@ -134,16 +110,61 @@ public class Aplicacao {
 
         return valor;
     }
+    public static void cadastrarProduto(Scanner scanner, Estoque estoque){
+        scanner.useLocale(Locale.forLanguageTag("pt-BR"));
+        System.out.print("Digite o nome do produto: ");
+        String nomeDigitado = scanner.nextLine();
+        while (nomeDigitado.isBlank()){
+            System.out.println("O nome não pode estar vazio.");
+            System.out.print("Digite o nome do produto: ");
+            nomeDigitado = scanner.nextLine();
+        }
+        double precoDigitado = doublePositivo(scanner, "Digite o preço do produto: ex: 12,90 ");
+        long quantidadeDigitada = longpositivo(scanner, "Digite a quantidade do produto: ");
+        Produto produto = new Produto(
+                nomeDigitado,
+                precoDigitado,
+                quantidadeDigitada);
+
+
+        estoque.cadastrarProduto(produto);
+        System.out.println("Produto "+ produto.getNome() + " cadastrado com sucesso");
+    }
+    public static Produto constIndice(Scanner scanner, Estoque estoque, String... mensagem){
+        if (consultaLista(estoque) == false){
+            return null;
+        }
+        String texto = "Digite o ID do produto que deseja alterar: ";
+
+
+        if (mensagem.length > 0){
+            texto = mensagem[0];
+        }
+        texto = texto + " (-1 para voltar ao menu): ";
+
+
+        //condicao é sempre verdadeira até alguma das condições interromper.
+        while (true) {
+            int id = lerInt(scanner, texto);
+            if (id == -1) {
+                return null;
+            }
+
+
+            Produto produtoSelecionado = estoque.buscarId(id);
+            if (produtoSelecionado != null) {
+                return produtoSelecionado;
+            }
+
+
+            System.out.println("Produto não encontrado. Digite um ID válido.");
+
+
+        }}
     public static void main (String[] args){
-        ArrayList <Produto> produtos = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
-        scanner.useLocale(Locale.US); //scanner vai usar ingles
-
-
-
-
-
-
+        scanner.useLocale(Locale.forLanguageTag("pt-BR"));
+        Estoque estoque = new Estoque();
 
 
         int opcao = 0;
@@ -151,92 +172,98 @@ public class Aplicacao {
 
 
 
-        while (opcao != 7) {
+        while (opcao != 9) {
             System.out.println("1 - Cadastrar produtos");
-            System.out.println("2 - Adicionar estoque");
-            System.out.println("3 - Retirar estoque");
-            System.out.println("4 - Mostrar valor em estoque");
-            System.out.println("5 - Mostrar a quantidade em estoque");
-            System.out.println("6 - Exibir produto ");
-            System.out.println("7 - Sair");
+            System.out.println("2 - Remover produto");
+            System.out.println("3 - Adicionar estoque");
+            System.out.println("4 - Retirar estoque");
+            System.out.println("5 - Mostrar valor montante do produto em estoque");
+            System.out.println("6 - Mostrar valor montante de todo o estoque");
+            System.out.println("7 - Mostrar a quantidade em estoque");
+            System.out.println("8 - Exibir estoque ");
+            System.out.println("9 - Sair");
 
 
+            opcao = intPositivo(scanner, "Digite a opção desejada: ");
 
 
-            opcao = intPositivo(scanner, "digite a opção desejada: ");
-
-
-
-
-            if (opcao <= 0 || opcao > 7) {
-                System.out.println("entrada invalida tente novamente.");
+            if (opcao <= 0 || opcao > 9) {
+                System.out.println("Entrada invalida tente novamente.");
             } else {
-
-
-
-
                 // a variável precisa existir antes do loop
                 switch (opcao) {
                     case 1:
-                        cadastrarProduto(scanner, produtos);
+                        cadastrarProduto(scanner, estoque);
                         break;
-                    case 2: {
-                        Produto produtoSelecionado  = constIndice(produtos, scanner);
+                    case 2:{
+                        Produto produtoSelecionado  = constIndice(scanner, estoque);
                         if (produtoSelecionado == null){
                             break;
                         }
-                        long quantidadeAdicionar = longMaiorQueZero(scanner, "quantos itens voce quer adicionar? ");
+                        estoque.removerProduto(produtoSelecionado);
+                        System.out.println("Produto " + produtoSelecionado.getNome() + " removido com sucesso.");
+                        break;
+
+
+                    }
+                    case 3: {
+                        Produto produtoSelecionado  = constIndice(scanner, estoque);
+                        if (produtoSelecionado == null){
+                            break;
+                        }
+                        long quantidadeAdicionar = longMaiorQueZero(scanner, "Quantos itens deseja adicionar? ");
                         produtoSelecionado.adicionarEstoque(quantidadeAdicionar);
                         break;
                     }
 
 
-                    case 3: {
-                        Produto produtoSelecionado  = constIndice(produtos, scanner);
+                    case 4: {
+                        Produto produtoSelecionado  = constIndice(scanner, estoque);
                         if (produtoSelecionado == null){
                             break;
                         }
                         System.out.println("Estoque atual do produto: " + produtoSelecionado.getQtdEstoque());
-                        long quantidadeRetirar = longMaiorQueZero(scanner, "quantos itens voce quer retirar? ");
+                        long quantidadeRetirar = longMaiorQueZero(scanner, "Quantos itens voce quer retirar? ");
                         produtoSelecionado.retirarEstoque(quantidadeRetirar);
                         break;
                     }
 
 
-                    case 4: {
-                        Produto produtoSelecionado  = constIndice(produtos, scanner,"Digite o indice que voce quer consultar o valor em estoque: ");
+                    case 5: {
+                        Produto produtoSelecionado  = constIndice(scanner, estoque,"Digite o ID do produto que voce quer consultar o valor em estoque: ");
                         if (produtoSelecionado == null){
                             break;
                         }
-                        produtoSelecionado.calcularEstoque();
+                        double valorProduto = estoque.calcularEstoque(produtoSelecionado);
+                        System.out.printf("Valor em estoque do produto %s: R$ %.2f%n", produtoSelecionado.getNome(), valorProduto);
                         break;
+                    } case 6: {
+                        consultaLista(estoque);
+                        double valorMontante = estoque.calcularEstoqueTodo();
+                        System.out.printf("O valor montante no estoque de todos os produtos é de R$ %.2f%n",valorMontante);
+                        break;
+
+
                     }
 
 
-                    case 5: {
-                        Produto produtoSelecionado  = constIndice(produtos, scanner,"Digite o indice que voce quer consultar a quantidade em estoque: ");
+                    case 7: {
+                        Produto produtoSelecionado  = constIndice(scanner, estoque, "Digite o ID do produto que voce quer consultar a quantidade em estoque: ");
                         if (produtoSelecionado == null){
                             break;
                         }
                         System.out.println("Quantidade disponível em estoque: " + produtoSelecionado.getQtdEstoque());
                         break;
                     }
-                    case 6: {
-                        if (produtos.isEmpty()) {
-                            System.out.println("Não há produtos cadastrados. ");
-                            break;
-                        } else {
-                            for (Produto produto : produtos) {
-                                produto.exibirDados();
-                            }
-                            break;
-                        }
+                    case 8: {
+                        consultaLista(estoque);
+                        break;
                     }
-                    case 7:
-                        System.out.println("programa encerrado");
+                    case 9:
+                        System.out.println("Programa encerrado");
                         break;
                     default:
-                        System.out.println("opção invalida. ");
+                        System.out.println("Opção invalida. ");
                 }
 
 
