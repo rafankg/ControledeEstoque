@@ -1,12 +1,8 @@
 package ControledeEstoque;
-import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.Locale;
 import java.util.List;
-
-
-
 
 public class Aplicacao {
     public static double lerDouble(Scanner scanner, String mensagem){
@@ -28,9 +24,6 @@ public class Aplicacao {
             System.out.println("o valor digitado precisa ser positivo e maior que zero. Tente novamente. ");
             entrada = lerDouble(scanner,mensagem); // repete o ciclo de pedir outro numero para o usuário.
 
-
-
-
         } return entrada;
     }
     public static long lerLong(Scanner scanner, String mensagem) {
@@ -49,7 +42,7 @@ public class Aplicacao {
     public static long longpositivo(Scanner scanner, String mensagem) {
         long valor = lerLong(scanner, mensagem);
         while (valor < 0) {
-            System.out.println("o valor não é valido, precisa ser positivo.");
+            System.out.println("o valor não é válido, precisa ser positivo.");
             valor = lerLong(scanner, mensagem);
         }
         return valor;
@@ -79,7 +72,6 @@ public class Aplicacao {
         } return entrada;
     }
 
-
     public static boolean consultaLista(Estoque estoque) {
         List<Produto> produtos = estoque.listarProdutos();
 
@@ -94,7 +86,6 @@ public class Aplicacao {
         }
         return true;
     }
-
 
     public static long longMaiorQueZero(Scanner scanner, String mensagem) {
 
@@ -134,7 +125,7 @@ public class Aplicacao {
         if (consultaLista(estoque) == false){
             return null;
         }
-        String texto = "Digite o ID do produto que deseja alterar: ";
+        String texto = "Digite o ID do produto";
 
 
         if (mensagem.length > 0){
@@ -188,7 +179,7 @@ public class Aplicacao {
 
 
             if (opcao <= 0 || opcao > 9) {
-                System.out.println("Entrada invalida tente novamente.");
+                System.out.println("Entrada inválida tente novamente.");
             } else {
                 // a variável precisa existir antes do loop
                 switch (opcao) {
@@ -230,7 +221,7 @@ public class Aplicacao {
 
 
                     case 5: {
-                        Produto produtoSelecionado  = constIndice(scanner, estoque,"Digite o ID do produto que voce quer consultar o valor em estoque: ");
+                        Produto produtoSelecionado  = constIndice(scanner, estoque);
                         if (produtoSelecionado == null){
                             break;
                         }
@@ -248,7 +239,7 @@ public class Aplicacao {
 
 
                     case 7: {
-                        Produto produtoSelecionado  = constIndice(scanner, estoque, "Digite o ID do produto que voce quer consultar a quantidade em estoque: ");
+                        Produto produtoSelecionado  = constIndice(scanner, estoque);
                         if (produtoSelecionado == null){
                             break;
                         }
@@ -263,7 +254,7 @@ public class Aplicacao {
                         System.out.println("Programa encerrado");
                         break;
                     default:
-                        System.out.println("Opção invalida. ");
+                        System.out.println("Opção inválida. ");
                 }
 
 

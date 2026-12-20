@@ -1,8 +1,5 @@
 package ControledeEstoque;
 import java.util.Locale;
-import java.util.Scanner;
-
-
 
 
 public class Produto {
@@ -14,13 +11,6 @@ public class Produto {
 
 
 
-
-
-
-
-
-
-
     public Produto(String nome, double preco, long qtdEstoque){
         if (nome == null || nome.isBlank()){
             throw new IllegalArgumentException("O nome do produto não pode ser vazio. ");
@@ -28,10 +18,8 @@ public class Produto {
 
 
         if (preco < 0) {
-            throw new IllegalArgumentException("O preço precisa ser maior que zero. ");
+            throw new IllegalArgumentException("O preço não pode ser negativo.");
         }
-
-
 
 
         if (qtdEstoque < 0) {
@@ -43,13 +31,6 @@ public class Produto {
         this.preco = preco;
         this.qtdEstoque = qtdEstoque;
     }
-
-
-
-
-
-
-
 
     public void exibirDados(){
         System.out.printf(
@@ -72,7 +53,7 @@ public class Produto {
         if (qtdRetirada <= 0){
             System.out.println("A retirada precisa ser maior que zero. ");
         } else if (qtdRetirada > qtdEstoque) {
-            System.out.println("Estoque insuficiente. Disponível: " + qtdEstoque + "unidades.");
+            System.out.println("Estoque insuficiente. Disponível: " + qtdEstoque + " unidades.");
         } else {
             qtdEstoque = qtdEstoque - qtdRetirada;
             System.out.println("valor atualizado: " + qtdEstoque);
@@ -92,12 +73,4 @@ public class Produto {
     public int getId(){
         return  this.id;
     }
-
-
-
-
-
-
-
-
 }

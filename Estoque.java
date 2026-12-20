@@ -1,9 +1,6 @@
 package ControledeEstoque;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Scanner;
-
 
 public class Estoque {
     private ArrayList <Produto> produtos = new ArrayList<>();
