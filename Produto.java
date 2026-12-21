@@ -42,21 +42,19 @@ public class Produto {
     public void adicionarEstoque(long qtdAdicionada){
         if (qtdAdicionada > 0) {
             qtdEstoque = qtdAdicionada + qtdEstoque;
-            System.out.println("quantidade do estoque atualizada: " + qtdEstoque);
         } else {
-            System.out.println("A quantidade precisa ser maior que zero.");
+            throw new IllegalArgumentException("A quantidade a adicionar precisa ser maior que zero. ");
         }
     }
 
 
     public void retirarEstoque(long qtdRetirada){
         if (qtdRetirada <= 0){
-            System.out.println("A retirada precisa ser maior que zero. ");
+            throw new IllegalArgumentException("A quantidade a adicionar precisa ser maior que zero. ");
         } else if (qtdRetirada > qtdEstoque) {
-            System.out.println("Estoque insuficiente. Disponível: " + qtdEstoque + " unidades.");
+            throw new EstoqueInsuficienteException(qtdEstoque, qtdRetirada);
         } else {
             qtdEstoque = qtdEstoque - qtdRetirada;
-            System.out.println("valor atualizado: " + qtdEstoque);
         }
     }
 

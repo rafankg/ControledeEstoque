@@ -204,6 +204,7 @@ public class Aplicacao {
                         }
                         long quantidadeAdicionar = longMaiorQueZero(scanner, "Quantos itens deseja adicionar? ");
                         produtoSelecionado.adicionarEstoque(quantidadeAdicionar);
+                        System.out.println("quantidade do estoque atualizada: " + produtoSelecionado.getQtdEstoque());
                         break;
                     }
 
@@ -215,7 +216,12 @@ public class Aplicacao {
                         }
                         System.out.println("Estoque atual do produto: " + produtoSelecionado.getQtdEstoque());
                         long quantidadeRetirar = longMaiorQueZero(scanner, "Quantos itens voce quer retirar? ");
-                        produtoSelecionado.retirarEstoque(quantidadeRetirar);
+                        try {
+                            produtoSelecionado.retirarEstoque(quantidadeRetirar);
+                            System.out.println("valor atualizado: " + produtoSelecionado.getQtdEstoque());
+                        } catch (EstoqueInsuficienteException e){
+                            System.out.println(e.getMessage());
+                        }
                         break;
                     }
 
