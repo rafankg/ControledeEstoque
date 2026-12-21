@@ -140,17 +140,11 @@ public class Aplicacao {
             if (id == -1) {
                 return null;
             }
-
-
-            Produto produtoSelecionado = estoque.buscarId(id);
-            if (produtoSelecionado != null) {
-                return produtoSelecionado;
+            try {
+                return estoque.buscarId(id);
+            }catch (ProdutoNaoEncontradoException e){
+                System.out.println(e.getMessage());
             }
-
-
-            System.out.println("Produto não encontrado. Digite um ID válido.");
-
-
         }}
     public static void main (String[] args){
         Scanner scanner = new Scanner(System.in);

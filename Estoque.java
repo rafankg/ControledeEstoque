@@ -22,7 +22,7 @@ public class Estoque {
                 return produto;
             }
         }
-        return null;
+        throw new ProdutoNaoEncontradoException(id);
     }
 
 
